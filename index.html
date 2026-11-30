@@ -467,6 +467,44 @@ svg.i{stroke-width:1.75}
 .yt.yo th.pc small{display:block;font-size:11px;font-weight:400;color:var(--muted);line-height:1.4}
 .yt.yo tr.ts td.lo{color:var(--bad)}
 .ynotes{margin:0;padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.6}.ynotes li{margin-bottom:6px}
+.ydot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.ylg{font-weight:500;color:var(--muted);font-size:12px;display:inline-flex;gap:4px;align-items:center}.ylg .ydot{margin-left:8px;margin-right:3px}
+.ysmall{font-size:12px;margin-top:8px}
+/* Summary (DPR Summary sheet) */
+.yt.ysum th.g{text-align:center;border-left:1px solid var(--line);color:var(--ink2);font-size:11px}
+.yt.ysum thead tr:nth-child(2) th{text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink);font-weight:650}
+.yt.ysum th.sl{text-align:left;font-weight:600;color:var(--ink2);white-space:nowrap}.yt.ysum th.sl small{font-weight:400;color:var(--muted);margin-left:4px}
+.yt.ysum td{min-width:52px}.yt.ysum th,.yt.ysum td{padding:7px 7px}
+.yt.ysum thead tr:nth-child(2) th{white-space:normal;line-height:1.25;vertical-align:bottom}
+.yt.ysum td .ypct{width:22px;margin-right:4px}
+.yt.ysum th.sl{position:sticky;left:0;background:#fff;z-index:1}.yt.ysum thead th:first-child{position:sticky;left:0;z-index:2}
+.yt.ysum tr.top>*{border-top:1px solid #D9DEE5}
+.yt.ysum td.b{font-weight:650;color:var(--ink)}.yt.ysum td.lo{color:var(--bad);background:var(--bad-soft)}.yt.ysum td.ok{color:var(--brand-deep)}
+.yt.ysum td.nd{color:#C6CCD4}.yt.ysum td.muted{color:var(--muted)}
+.ypct{display:inline-block;width:34px;height:5px;border-radius:5px;background:#E6EAF0;margin-right:6px;vertical-align:middle;overflow:hidden}.ypct i{display:block;height:100%;background:var(--brand)}
+/* DPR grid */
+.ydpr .ysc{max-height:72vh;overflow:auto}
+.yt.ygrid2{width:auto;font-size:12.5px}
+.yt.ygrid2 th,.yt.ygrid2 td{padding:5px 7px}
+.yt.ygrid2 thead th{position:sticky;top:0;z-index:2}
+.yt.ygrid2 .c1,.yt.ygrid2 .c2,.yt.ygrid2 .c3{position:sticky;background:#fff;z-index:1}
+.yt.ygrid2 thead .c1,.yt.ygrid2 thead .c2,.yt.ygrid2 thead .c3{z-index:3;background:#F7F9FB}
+.yt.ygrid2 .c1{left:0;min-width:168px;max-width:168px;text-align:left;white-space:normal;font-weight:650;color:var(--ink);vertical-align:middle}
+.yt.ygrid2 .c2{left:168px;min-width:56px;text-align:left;font-size:11.5px;font-weight:600;color:var(--muted)}
+.yt.ygrid2 .c3{left:224px;min-width:62px;font-weight:650;border-right:1px solid #D9DEE5;box-shadow:4px 0 6px -4px rgba(29,36,51,.12)}
+.yt.ygrid2 th.d{min-width:44px;line-height:1.15}.yt.ygrid2 th.d small{display:block;font-size:10px;font-weight:500;color:#A0A8B4}
+.yt.ygrid2 .mo{background:#F7F9FB;font-weight:600;border-right:1px solid var(--line)}
+.yt.ygrid2 .su{background:#FAFAFB;color:#B5BCC6}
+.yt.ygrid2 .wk{border-left:1px solid #E1E5EB}
+.yt.ygrid2 .td{background:rgba(52,196,124,.10)!important}
+.yt.ygrid2 tr.pl>*{border-top:1px solid #D9DEE5}
+.yt.ygrid2 tr.pl td{color:var(--muted)}
+.yt.ygrid2 tr.ac td{color:var(--ink);font-weight:600}
+.yt.ygrid2 tr.ac td.ok{color:var(--brand-deep)}
+.yt.ygrid2 tr.ac td.lo{color:var(--bad);background:var(--bad-soft)}
+.yt.ygrid2 td.dif{background-image:linear-gradient(225deg,#E2A400 5px,transparent 5px)}
+.yt.ygrid2 tr.ynote td{font-size:10px;color:var(--warn);white-space:normal;max-width:60px;line-height:1.2;text-align:center;vertical-align:top}
+.yt.ygrid2 tr.ynote td span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -543,7 +581,7 @@ svg.i{stroke-width:1.75}
 </div>
 <script>
 (()=>{
-const META={"salt":"CixIOfU8Zkioe1mWVxT9NA==","iter":310000,"v":"20261130154049","repo":"minhphuongvp04-spec/Mipu-desk"};
+const META={"salt":"CixIOfU8Zkioe1mWVxT9NA==","iter":310000,"v":"20261130155532","repo":"minhphuongvp04-spec/Mipu-desk"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const tob64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const $=id=>document.getElementById(id);
@@ -1319,53 +1357,76 @@ function vYield(a){
     `<div class="ygrid">${['yield','fpy','r2','alpha'].map(k=>yBlock(k,cols)).join('')}</div>`+
     `<details class="yraw"><summary>Counts</summary><div class="ygrid">${['input','p1','f1','p2','f2','tot'].map(k=>yBlock(k,cols)).join('')}</div></details>`;
 }
-/* Output vs DPR: Dragon B&S 2nd lot, MES de-duplicated per SN (last pass) */
+/* Output vs DPR: Dragon B&S 2nd lot, MES de-duplicated per SN (first pass) */
 const yMon=d=>addDays(d,-((dow(d)+6)%7));
 const ySum=(o,f,t)=>{let n=0;for(const k in o||{})if(k>=f&&k<=t)n+=o[k];return n};
 const yCum=(o,t)=>ySum(o,'0000',t);
+const YSHORT={smt_mb:'SMT MB',smt_io:'SMT IO',smt_led:'SMT LED',dip_mb:'DIP MB',dip_io:'DIP IO',rt_led:'Routing LED',blt_mb:'BLT MB',blt_io:'BLT IO',assy:'Assembly',test:'Testing',pack:'Packing',rw_test:'Re-test',rw_pack:'Re-pack',ship:'Shipment'};
+const YWD=['Su','Mo','Tu','We','Th','Fr','Sa'];
 function vYieldOutput(){
   const P=YD.prod;if(!P)return yHead('Output vs DPR','')+`<div class="card">${empty(t('nothing'))}</div>`;
-  const today=TODAY,act=s=>s.mes||s.tsmt,actTot=s=>s.mes?s.mesTotal:s.tsmtTotal;
+  const today=TODAY,act=s=>s.mes||s.tsmt,dprTo=P.dpr?P.dpr.asOf:today,upOf=s=>s.mes?today:(dprTo<today?dprTo:today);
   const SRC={sn:['MES · per SN','#1F9D60'],scan:['MES · scans','#B87406'],dpr:['DPR','#7C88A0']};
   const tag=s=>`<span class="ytag" style="--c:${SRC[s.src][1]}">${SRC[s.src][0]}</span>`;
-  // flow strip
-  let pg='';const tiles=P.steps.map(s=>{
-    const up=s.mes?today:(P.dpr&&P.dpr.asOf<today?P.dpr.asOf:today);
-    const a=actTot(s)||0,pt=s.planTotal||P.lot.qty,pct=Math.min(100,Math.round(a/pt*100)),ptd=yCum(s.plan,up),gap=yCum(act(s),up)-ptd;
-    const g=s.grp!==pg?`<div class="yfg">${esc(s.grp)}</div>`:'';pg=s.grp;
-    return `${g}<div class="yft"><div class="yfn">${esc(s.name)}</div>${tag(s)}<div class="yfv"><b>${num(a)}</b><span>/ ${num(pt)}</span></div><div class="yfb"><i style="width:${pct}%"></i></div><div class="yfs">Plan to ${up===today?'date':yDM(up)} ${num(ptd)} ·<b class="${gap<0?'lo':'ok'}">${gap>0?'+':''}${num(gap)}</b></div>${s.mes&&s.src!=='dpr'?`<div class="yfs muted">TSMT reported ${num(s.tsmtTotal)}</div>`:''}</div>`}).join('');
-  // week picker
-  const allD=[];P.steps.forEach(s=>[s.plan,s.tsmt,s.mes||{}].forEach(o=>Object.keys(o).forEach(d=>allD.push(d))));allD.sort();
-  const wks=[];if(allD.length){for(let m=yMon(allD[0]);m<=allD[allD.length-1];m=addDays(m,7))wks.push(m)}
-  let wk=S.ywk&&wks.includes(S.ywk)?S.ywk:(wks.includes(yMon(today))?yMon(today):wks[wks.length-1]);
-  const wi=wks.indexOf(wk);const shown=wks.slice(Math.max(0,Math.min(wi-4,wks.length-8)),Math.max(0,Math.min(wi-4,wks.length-8))+8);
-  const chips=shown.map(m=>`<button class="ywk ${m===wk?'on':''}" data-ywk="${m}">${yDM(m)}–${yDM(addDays(m,6))}</button>`).join('');
-  const days=[0,1,2,3,4,5,6].map(i=>addDays(wk,i)),we=days[6];
+  const dot=s=>`<i class="ydot" style="background:${SRC[s.src][1]}" title="${SRC[s.src][0]}"></i>`;
+  const N=v=>v==null||v===''?'':v===0?'<span class="na">·</span>':num(v);
+  const allD=[...new Set(P.steps.flatMap(s=>[s.plan,s.tsmt,s.mes||{}].flatMap(o=>Object.keys(o))))].sort();
+  const worked=d=>P.steps.some(s=>(s.plan[d]||0)+((act(s)||{})[d]||0)>0);
+  const lastDay=allD.filter(d=>d<today&&worked(d)).pop();
+  const lbl=d=>d?YWD[dow(d)]+' '+yDM(d):'—';
+  // ---------- Summary (like the DPR "Summary" sheet) ----------
+  const groups=[];P.steps.forEach(s=>{const g=groups[groups.length-1];if(g&&g.n===s.grp)g.c++;else groups.push({n:s.grp,c:1})});
+  const cumP=s=>yCum(s.plan,upOf(s)),cumA=s=>yCum(act(s),upOf(s));
+  const srow=(label,f,cls)=>`<tr class="${cls||''}"><th class="sl">${label}</th>${P.steps.map(s=>f(s)).join('')}</tr>`;
+  const vs=(a,p)=>a==null?'':a<p?'lo':p||a?'ok':'';
+  const sum=`<table class="yt ysum"><thead><tr><th></th>${groups.map(g=>`<th class="g" colspan="${g.c}">${esc(g.n)}</th>`).join('')}</tr><tr><th></th>${P.steps.map(s=>`<th class="n">${dot(s)}${esc(YSHORT[s.key]||s.name)}</th>`).join('')}</tr></thead><tbody>`+
+    srow(`Today's plan <small>${lbl(today)}</small>`,s=>`<td>${N(s.plan[today]||0)}</td>`)+
+    srow(`Plan <small>${lbl(lastDay)}</small>`,s=>`<td>${N(s.plan[lastDay]||0)}</td>`,'top')+
+    srow(`Actual <small>${lbl(lastDay)}</small>`,s=>{if(!lastDay||lastDay>upOf(s))return '<td class="nd">–</td>';const a=act(s)[lastDay]||0,p=s.plan[lastDay]||0;return `<td class="b ${vs(a,p)}">${N(a)}</td>`})+
+    srow('Cum. plan <small>to date</small>',s=>`<td>${N(cumP(s))}</td>`,'top')+
+    srow('Cum. actual',s=>`<td class="b">${N(cumA(s))}</td>`)+
+    srow('Backlog',s=>{const g=cumA(s)-cumP(s);return `<td class="b ${g<0?'lo':'ok'}">${g>0?'+':''}${num(g)}</td>`})+
+    srow('Lot plan',s=>`<td>${N(s.planTotal)}</td>`,'top')+
+    srow('Balance to go',s=>`<td>${N(Math.max(0,(s.planTotal||0)-cumA(s)))}</td>`)+
+    srow('% done',s=>{const p=s.planTotal?Math.round(cumA(s)/s.planTotal*100):0;return `<td><div class="ypct"><i style="width:${Math.min(100,p)}%"></i></div>${p}%</td>`})+
+    srow('TSMT reported <small>cum.</small>',s=>`<td class="muted">${s.mes?N(s.tsmtTotal):''}</td>`,'top')+
+    `</tbody></table>`;
+  // ---------- DPR grid: Plan / Actual per process, Total, months, days ----------
+  const months=[...new Set(allD.map(d=>d.slice(0,7)))];
+  const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const notes=(P.dpr&&P.dpr.notes)||{};
-  const nrow=days.some(d=>notes[d])?`<tr class="ynote"><th colspan="2" class="ln">DPR note</th>${days.map(d=>`<td>${notes[d]?`<span title="${esc(notes[d].join(' · '))}">${esc(notes[d].join(' · '))}</span>`:''}</td>`).join('')}<td></td><td></td></tr>`:'';
+  const dcls=d=>(d===today?' td':'')+(dow(d)===0?' su':'')+(dow(d)===1?' wk':'');
+  const head=`<tr><th class="c1">Process</th><th class="c2"></th><th class="c3 n">Total</th>${months.map(m=>`<th class="n mo">${MN[+m.slice(5)-1]}</th>`).join('')}${allD.map(d=>`<th class="n d${dcls(d)}">${yDM(d)}<small>${YWD[dow(d)]}</small></th>`).join('')}</tr>`;
+  const nrow=`<tr class="ynote"><th class="c1"></th><th class="c2"></th><th class="c3"></th>${months.map(()=>'<td></td>').join('')}${allD.map(d=>`<td class="${dcls(d)}">${notes[d]?`<span title="${esc(notes[d].join(' · '))}">${esc(notes[d].join(' · '))}</span>`:''}</td>`).join('')}</tr>`;
+  const grid=P.steps.map(s=>{
+    const A=act(s),up=upOf(s),aTot=yCum(A,up);
+    const pr=`<tr class="pl"><th class="c1" rowspan="2">${dot(s)}${esc(s.name)}</th><th class="c2">Plan</th><td class="c3">${N(s.planTotal)}</td>${months.map(m=>`<td class="mo">${N(ySum(s.plan,m+'-01',m+'-31'))}</td>`).join('')}${allD.map(d=>`<td class="${dcls(d)}">${N(s.plan[d]||0)}</td>`).join('')}</tr>`;
+    const ar=`<tr class="ac"><th class="c2">Actual</th><td class="c3 b">${N(aTot)}</td>${months.map(m=>`<td class="mo b">${N(ySum(A,m+'-01',m+'-31'))}</td>`).join('')}${allD.map(d=>{if(d>up)return `<td class="${dcls(d)}"></td>`;const a=A[d]||0,p=s.plan[d]||0;const tip=s.mes&&(s.tsmt[d]||0)!==a?` title="TSMT reported ${num(s.tsmt[d]||0)}"`:'';return `<td class="${dcls(d)} ${vs(a,p)}${tip?' dif':''}"${tip}>${N(a)}</td>`}).join('')}</tr>`;
+    return pr+ar}).join('');
+  // ---------- details (collapsed): one week, Plan / MES / TSMT / Gap ----------
+  const wks=[];if(allD.length){for(let m=yMon(allD[0]);m<=allD[allD.length-1];m=addDays(m,7))wks.push(m)}
+  const wk=S.ywk&&wks.includes(S.ywk)?S.ywk:(wks.includes(yMon(today))?yMon(today):wks[wks.length-1]);
+  const chips=wks.map(m=>`<button class="ywk ${m===wk?'on':''}" data-ywk="${m}">${yDM(m)}–${yDM(addDays(m,6))}</button>`).join('');
+  const days=[0,1,2,3,4,5,6].map(i=>addDays(wk,i)),we=days[6];
   const cell=(v,cls)=>`<td class="${cls||''}">${v==null||v===0?'<span class="na">·</span>':num(v)}</td>`;
-  const dprTo=P.dpr?P.dpr.asOf:today;
-  const body=P.steps.map(s=>{
-    // actual known up to: today for MES steps, the DPR date for DPR-only steps
-    const upto=s.mes?today:(dprTo<today?dprTo:today);
-    const lines=[['Plan',s.plan,'pl']];if(s.mes)lines.push([s.src==='scan'?'MES scans':'MES',s.mes,'me']);lines.push(['TSMT',s.tsmt,'ts']);
-    const A=act(s);let first=true;const hasGap=!!s.mes;
-    const tint=(o,d)=>{if(o!==A||hasGap||d>upto)return '';const p=s.plan[d]||0,a=A[d]||0;return !p&&!a?'':a<p?'lo':'ok'};
-    const rows=lines.map(([lbl,o,c])=>{const r=`<tr class="${c}${first?' ys1':''}${!hasGap&&c==='ts'?' gp':''}">${first?`<th rowspan="${lines.length+(hasGap?1:0)}" class="pc">${esc(s.name)}<br>${tag(s)}${s.via?`<small>${esc(s.via)}</small>`:''}</th>`:''}<th class="ln">${lbl}</th>${days.map(d=>cell(o[d],(d===today?'td ':'')+tint(o,d))).join('')}${cell(ySum(o,wk,we),'tot')}${cell(yCum(o,we),'tot')}</tr>`;first=false;return r}).join('');
-    if(!hasGap)return rows;
-    const gd=d=>{const p=s.plan[d]||0,a=A[d]||0;if((!p&&!a)||d>upto)return '<td><span class="na">·</span></td>';const g=a-p;return `<td class="${g<0?'lo':'ok'}">${(g>0?'+':'')+num(g)}</td>`};
-    const e2=we>upto?upto:we,gw=ySum(A,wk,e2)-ySum(s.plan,wk,e2),gc=yCum(A,upto)-yCum(s.plan,upto);
-    return rows+`<tr class="gp"><th class="ln">Gap</th>${days.map(gd).join('')}<td class="tot ${gw<0?'lo':'ok'}">${wk>upto?'':(gw>0?'+':'')+num(gw)}</td><td class="tot ${gc<0?'lo':'ok'}">${(gc>0?'+':'')+num(gc)}</td></tr>`}).join('');
+  const det=P.steps.filter(s=>s.mes).map(s=>{
+    const up=upOf(s),A=act(s);let first=true;
+    const lines=[['Plan',s.plan,'pl'],[s.src==='scan'?'MES scans':'MES',s.mes,'me'],['TSMT',s.tsmt,'ts']];
+    const rows=lines.map(([l,o,c])=>{const r=`<tr class="${c}${first?' ys1':''}">${first?`<th rowspan="4" class="pc">${esc(s.name)}<br>${tag(s)}<small>${esc(s.via)}</small></th>`:''}<th class="ln">${l}</th>${days.map(d=>cell(o[d],d===today?'td':'')).join('')}${cell(ySum(o,wk,we),'tot')}${cell(yCum(o,we),'tot')}</tr>`;first=false;return r}).join('');
+    const gd=d=>{const p=s.plan[d]||0,a=A[d]||0;if((!p&&!a)||d>up)return '<td><span class="na">·</span></td>';const g=a-p;return `<td class="${g<0?'lo':'ok'}">${(g>0?'+':'')+num(g)}</td>`};
+    const e2=we>up?up:we,gw=ySum(A,wk,e2)-ySum(s.plan,wk,e2),gc=yCum(A,up)-yCum(s.plan,up);
+    return rows+`<tr class="gp"><th class="ln">Gap</th>${days.map(gd).join('')}<td class="tot ${gw<0?'lo':'ok'}">${wk>up?'':(gw>0?'+':'')+num(gw)}</td><td class="tot ${gc<0?'lo':'ok'}">${(gc>0?'+':'')+num(gc)}</td></tr>`}).join('');
   const rw=P.rework||{};
-  const asOf=P.dpr?fd(P.dpr.asOf):'—';
-  return yHead(P.lot.name+' · Output vs DPR',num(P.lot.qty)+' pcs · MES counts each SN once per process, on its first pass · DPR as of '+asOf)+
-    `<div class="card"><h3>Process flow <span class="more">to date · gap = actual − plan to date</span></h3><div class="yflow">${tiles}</div></div>`+
-    `<div class="card yb"><h3>Daily · plan vs actual <span class="more">${esc(P.dpr?P.dpr.file:'no DPR file')}</span></h3><div class="ywks">${chips}</div><div class="ysc"><table class="yt yo"><thead><tr><th>Process</th><th></th>${days.map(d=>`<th class="n${d===today?' td':''}">${['Su','Mo','Tu','We','Th','Fr','Sa'][dow(d)]} ${yDM(d)}</th>`).join('')}<th class="n">Week</th><th class="n">To date</th></tr></thead><tbody>${nrow}${body}</tbody></table></div></div>`+
-    `<div class="card"><h3>How the numbers are counted</h3><ul class="ynotes">
-      <li><b>MES · per SN</b> (BLT, Testing, Re-testing): each serial number counts once, on the day of its <b>first</b> pass; later re-tests (after disassembly or repair) do not add output again. BLT main board = passed CPT1 and 5GLTE; Testing = passed CFT1 and CFT2.</li>
-      <li><b>Rework lot</b>: units first tested before ${fd(P.assyStart)} or re-flashed at FDL (${num(rw.units)} units found; DPR plans 1,661). They are counted under Re-testing (rework), on their first pass after re-flash, not under Testing. Re-flashed so far: ${num(rw.fdlPassed)} · re-tested: ${num(rw.retested)}.</li>
-      <li><b>MES · scans</b> (Assembly = 組裝, Packing = 秤重作業): MES has no serial numbers for these steps, so scans are counted and may include repeats. Scans before ${fd(P.assyStart)} (${num(rw.preAssy)} assembly, ${num(rw.prePack)} packing) belong to the rework lot and are left out. Packing scans from ${rw.start?fd(rw.start):'the rework start'} also include rework re-packing.</li>
-      <li><b>DPR</b> rows (SMT, DIP, Routing, Shipment) come only from TSMT's DPR file.</li></ul></div>`;
+  setTimeout(()=>{const sc=document.querySelector('.ydpr .ysc'),c=sc&&sc.querySelector('th.td');if(c)sc.scrollLeft=Math.max(0,c.offsetLeft-sc.clientWidth+c.offsetWidth*8)},0);
+  return yHead(P.lot.name+' · Output vs DPR',num(P.lot.qty)+' pcs · DPR as of '+(P.dpr?fd(P.dpr.asOf):'—')+' · MES: each SN counted once, on its first pass')+
+    `<div class="card yb"><h3>Summary <span class="more"><span class="ylg">${dot({src:'sn'})}MES per SN ${dot({src:'scan'})}MES scans ${dot({src:'dpr'})}DPR</span></span></h3><div class="ysc">${sum}</div>${dprTo<today?`<div class="muted ysmall">SMT / DIP / Routing / Shipment come from the DPR, so they are compared up to ${fd(dprTo)}.</div>`:''}</div>`+
+    `<div class="card yb ydpr"><h3>DPR · plan vs actual <span class="more">${esc(P.dpr?P.dpr.file:'no DPR file')}</span></h3><div class="ysc"><table class="yt ygrid2"><thead>${head}</thead><tbody>${nrow}${grid}</tbody></table></div><div class="muted ysmall">Actual = MES where available (hover a cell to see a different TSMT figure, marked with a corner), otherwise TSMT's DPR. Red = below plan.</div></div>`+
+    `<details class="yraw"><summary>Details · MES vs TSMT by week</summary><div class="card yb"><div class="ywks">${chips}</div><div class="ysc"><table class="yt yo"><thead><tr><th>Process</th><th></th>${days.map(d=>`<th class="n${d===today?' td':''}">${YWD[dow(d)]} ${yDM(d)}</th>`).join('')}<th class="n">Week</th><th class="n">To date</th></tr></thead><tbody>${det}</tbody></table></div></div></details>`+
+    `<details class="yraw"><summary>How the numbers are counted</summary><div class="card"><ul class="ynotes">
+      <li><b>MES · per SN</b> (BLT, Testing, Re-test): each serial number counts once, on the day of its <b>first</b> pass; later re-tests (after disassembly or repair) do not add output again. BLT MB = passed CPT1 and 5GLTE; BLT IO = APT2; Testing = passed CFT1 and CFT2.</li>
+      <li><b>Rework lot</b>: units first tested before ${fd(P.assyStart)} or re-flashed at FDL (${num(rw.units)} units found; DPR plans 1,661). They count under Re-test (rework), on their first pass after re-flash, not under Testing. Re-flashed so far: ${num(rw.fdlPassed)} · re-tested: ${num(rw.retested)}.</li>
+      <li><b>MES · scans</b> (Assembly = 組裝, Packing = 秤重作業): MES keeps no serial numbers for these steps, so scans are counted and may include repeats. Scans before ${fd(P.assyStart)} (${num(rw.preAssy)} assembly, ${num(rw.prePack)} packing) belong to the rework lot and are left out. Packing scans from ${rw.start?fd(rw.start):'the rework start'} also include rework re-packing.</li>
+      <li><b>DPR</b> rows (SMT, DIP, Routing, Re-pack, Shipment) come only from TSMT's DPR file.</li></ul></div></details>`;
 }
 function vYieldRepair(){
   const weeks=yWeeks();let prevLvl='';
