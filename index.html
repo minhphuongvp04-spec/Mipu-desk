@@ -543,7 +543,7 @@ svg.i{stroke-width:1.75}
 </div>
 <script>
 (()=>{
-const META={"salt":"CixIOfU8Zkioe1mWVxT9NA==","iter":310000,"v":"20261130153814","repo":"minhphuongvp04-spec/Mipu-desk"};
+const META={"salt":"CixIOfU8Zkioe1mWVxT9NA==","iter":310000,"v":"20261130154049","repo":"minhphuongvp04-spec/Mipu-desk"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const tob64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const $=id=>document.getElementById(id);
@@ -1358,12 +1358,12 @@ function vYieldOutput(){
     return rows+`<tr class="gp"><th class="ln">Gap</th>${days.map(gd).join('')}<td class="tot ${gw<0?'lo':'ok'}">${wk>upto?'':(gw>0?'+':'')+num(gw)}</td><td class="tot ${gc<0?'lo':'ok'}">${(gc>0?'+':'')+num(gc)}</td></tr>`}).join('');
   const rw=P.rework||{};
   const asOf=P.dpr?fd(P.dpr.asOf):'—';
-  return yHead(P.lot.name+' · Output vs DPR',num(P.lot.qty)+' pcs · MES counts each SN once per process, on its last pass · DPR as of '+asOf)+
+  return yHead(P.lot.name+' · Output vs DPR',num(P.lot.qty)+' pcs · MES counts each SN once per process, on its first pass · DPR as of '+asOf)+
     `<div class="card"><h3>Process flow <span class="more">to date · gap = actual − plan to date</span></h3><div class="yflow">${tiles}</div></div>`+
     `<div class="card yb"><h3>Daily · plan vs actual <span class="more">${esc(P.dpr?P.dpr.file:'no DPR file')}</span></h3><div class="ywks">${chips}</div><div class="ysc"><table class="yt yo"><thead><tr><th>Process</th><th></th>${days.map(d=>`<th class="n${d===today?' td':''}">${['Su','Mo','Tu','We','Th','Fr','Sa'][dow(d)]} ${yDM(d)}</th>`).join('')}<th class="n">Week</th><th class="n">To date</th></tr></thead><tbody>${nrow}${body}</tbody></table></div></div>`+
     `<div class="card"><h3>How the numbers are counted</h3><ul class="ynotes">
-      <li><b>MES · per SN</b> (BLT, Testing, Re-testing): each serial number counts once, on the day of its <b>last</b> pass. BLT main board = passed CPT1 and 5GLTE; Testing = passed CFT1 and CFT2.</li>
-      <li><b>Rework lot</b>: units first tested before ${fd(P.assyStart)} or re-flashed at FDL (${num(rw.units)} units found; DPR plans 1,661). They are counted under Re-testing (rework), not Testing. Re-flashed so far: ${num(rw.fdlPassed)} · re-tested: ${num(rw.retested)}.</li>
+      <li><b>MES · per SN</b> (BLT, Testing, Re-testing): each serial number counts once, on the day of its <b>first</b> pass; later re-tests (after disassembly or repair) do not add output again. BLT main board = passed CPT1 and 5GLTE; Testing = passed CFT1 and CFT2.</li>
+      <li><b>Rework lot</b>: units first tested before ${fd(P.assyStart)} or re-flashed at FDL (${num(rw.units)} units found; DPR plans 1,661). They are counted under Re-testing (rework), on their first pass after re-flash, not under Testing. Re-flashed so far: ${num(rw.fdlPassed)} · re-tested: ${num(rw.retested)}.</li>
       <li><b>MES · scans</b> (Assembly = 組裝, Packing = 秤重作業): MES has no serial numbers for these steps, so scans are counted and may include repeats. Scans before ${fd(P.assyStart)} (${num(rw.preAssy)} assembly, ${num(rw.prePack)} packing) belong to the rework lot and are left out. Packing scans from ${rw.start?fd(rw.start):'the rework start'} also include rework re-packing.</li>
       <li><b>DPR</b> rows (SMT, DIP, Routing, Shipment) come only from TSMT's DPR file.</li></ul></div>`;
 }
