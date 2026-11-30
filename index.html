@@ -439,6 +439,34 @@ svg.i{stroke-width:1.75}
 .yd .code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--ink2)}
 .yd .desc{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .yd .cnt{font-weight:650;text-align:right}.yd .pct{text-align:right;color:var(--bad);font-variant-numeric:tabular-nums}
+/* Output vs DPR */
+.ytag{display:inline-block;font-size:10.5px;font-weight:650;letter-spacing:.02em;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.yflow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;align-items:stretch}
+.yfg{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;padding:4px 0;border-right:2px solid var(--line);margin-left:6px}
+.yft{flex:0 0 168px;display:flex;flex-direction:column;gap:5px;padding:12px 13px;border-radius:14px;background:#F7F9FB;border:1px solid var(--hair)}
+.yfn{font-size:12.5px;font-weight:650;color:var(--ink)}
+.yft .ytag{align-self:flex-start}
+.yfv{display:flex;align-items:baseline;gap:5px;margin-top:2px}.yfv b{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}.yfv span{font-size:12px;color:var(--muted)}
+.yfb{height:5px;border-radius:5px;background:#E6EAF0;overflow:hidden}.yfb i{display:block;height:100%;background:var(--brand);border-radius:5px}
+.yfs{font-size:11.5px;color:var(--ink2)}.yfs b.lo{color:var(--bad)}.yfs b.ok{color:var(--brand-deep)}.yfs.muted{color:var(--muted)}
+.ywks{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ywk{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer;font-variant-numeric:tabular-nums}
+.ywk.on{background:var(--brand-soft);border-color:transparent;color:var(--brand-deep);font-weight:650}
+.yt.yo th.pc{vertical-align:top;padding-top:9px;line-height:1.7;min-width:150px;border-right:1px solid var(--line)}
+.yt.yo th.ln{font-size:11.5px;font-weight:600;color:var(--muted);text-align:left}
+.yt.yo tr.ys1>*{border-top:1px solid #D9DEE5}
+.yt.yo tr.pl td{color:var(--muted)}
+.yt.yo tr.me td{font-weight:650;color:var(--ink)}
+.yt.yo tr.ts td{color:var(--ink2)}
+.yt.yo tr.gp>*{border-bottom:1px solid #D9DEE5}
+.yt.yo tr.gp td{font-size:12px;font-weight:600}
+.yt.yo td.lo{background:var(--bad-soft)}.yt.yo td.ok{color:var(--brand-deep)}
+.yt.yo .td{box-shadow:inset 0 0 0 9999px rgba(52,196,124,.06)}
+.yt.yo tr.ynote td{font-size:10.5px;color:var(--warn);white-space:normal;max-width:96px;line-height:1.3;text-align:center}
+.yt.yo tr.ynote td span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yt.yo th.pc small{display:block;font-size:11px;font-weight:400;color:var(--muted);line-height:1.4}
+.yt.yo tr.ts td.lo{color:var(--bad)}
+.ynotes{margin:0;padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.6}.ynotes li{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -515,7 +543,7 @@ svg.i{stroke-width:1.75}
 </div>
 <script>
 (()=>{
-const META={"salt":"CixIOfU8Zkioe1mWVxT9NA==","iter":310000,"v":"20261130142314","repo":"minhphuongvp04-spec/Mipu-desk"};
+const META={"salt":"CixIOfU8Zkioe1mWVxT9NA==","iter":310000,"v":"20261130153814","repo":"minhphuongvp04-spec/Mipu-desk"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const tob64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const $=id=>document.getElementById(id);
@@ -858,7 +886,7 @@ const GROUPS=()=>{
     {key:'out',icon:'i-box',label:t('nav_out'),count:D.outbound.filter(o=>o.stage<5).length,subs:[['all',t('sub_all'),D.outbound.filter(o=>o.stage<5).length,'#1B2420']].concat(PROJ.map(p=>[p.key,p.customer,D.outbound.filter(o=>o.stage<5&&projOf(o.project)===p).length,p.c]))},
     {key:'ship',icon:'i-truck',label:t('nav_ship'),count:sh.filter(s=>s.stage<7).length,subs:['all','transit','fromavc','fromtsmt','done'].map(f=>[f,t('sub_'+f),sh.filter(s=>shipFilter(f,s)).length,f==='done'?'#C9D1CB':f==='fromtsmt'?'#7A4FD6':f==='fromavc'?'#1F9D60':'#1B2420'])},
     {key:'prod',icon:'i-factory',label:t('nav_prod'),subs:[['overview',t('sub_overview'),null,'#34C47C'],['qa',t('sub_qa'),D.qa.length,'#34C47C'],['plan',t('sub_plan'),D.plans.length,'#34C47C']]},
-    {key:'yield',icon:'i-pulse',label:t('nav_yield'),count:yLatestBelow()||0,subs:[['overall','Overall',null,'#34C47C']].concat(YD?yWeeks().slice().reverse().map(w=>[w,w,null,'#9AA6B8']):[]).concat([['repair','Repair',null,'#E5484D']])},
+    {key:'yield',icon:'i-pulse',label:t('nav_yield'),count:yLatestBelow()||0,subs:[['output','Output vs DPR',null,'#2F6FD6'],['overall','Yield · Overall',null,'#34C47C']].concat(YD?yWeeks().slice().reverse().map(w=>[w,w,null,'#9AA6B8']):[]).concat([['repair','Repair',null,'#E5484D']])},
     {key:'cal',icon:'i-cal',label:t('nav_cal')},
     {key:'docs',icon:'i-folder',label:t('nav_docs'),count:D.docs.length,subs:['all','minutes','dpr','qareport','po','other'].map(c=>[c,t('sub_'+c),c==='all'?D.docs.length:D.docs.filter(x=>x.cat===c).length,'#7C88A0'])},
     {key:'report',icon:'i-chart',label:t('nav_report')}
@@ -1271,6 +1299,7 @@ function vYield(a){
   if(!YD){loadYield();return `<div class="ph"><div><h2>Test Yield · Dragon</h2></div></div><div class="card">${YERR?empty('Cannot load yield data ('+YERR+')'):`<div class="muted">Loading…</div>`}</div>`}
   const weeks=yWeeks();
   if(a==='repair')return vYieldRepair();
+  if(a==='output')return vYieldOutput();
   if(/^W\d+$/.test(a)&&weeks.includes(a)){
     const days=YD.days.filter(d=>d.wk===a);const cols=days.map(d=>({lbl:yDayLbl(d.d),days:[d]}));
     const df=(YD.defects||{})[a]||{};
@@ -1289,6 +1318,54 @@ function vYield(a){
     `<div class="card"><h3>${esc(lw)} so far <span class="more">Yield · FPY · input</span></h3><div class="yks">${kpi}</div></div>`+
     `<div class="ygrid">${['yield','fpy','r2','alpha'].map(k=>yBlock(k,cols)).join('')}</div>`+
     `<details class="yraw"><summary>Counts</summary><div class="ygrid">${['input','p1','f1','p2','f2','tot'].map(k=>yBlock(k,cols)).join('')}</div></details>`;
+}
+/* Output vs DPR: Dragon B&S 2nd lot, MES de-duplicated per SN (last pass) */
+const yMon=d=>addDays(d,-((dow(d)+6)%7));
+const ySum=(o,f,t)=>{let n=0;for(const k in o||{})if(k>=f&&k<=t)n+=o[k];return n};
+const yCum=(o,t)=>ySum(o,'0000',t);
+function vYieldOutput(){
+  const P=YD.prod;if(!P)return yHead('Output vs DPR','')+`<div class="card">${empty(t('nothing'))}</div>`;
+  const today=TODAY,act=s=>s.mes||s.tsmt,actTot=s=>s.mes?s.mesTotal:s.tsmtTotal;
+  const SRC={sn:['MES · per SN','#1F9D60'],scan:['MES · scans','#B87406'],dpr:['DPR','#7C88A0']};
+  const tag=s=>`<span class="ytag" style="--c:${SRC[s.src][1]}">${SRC[s.src][0]}</span>`;
+  // flow strip
+  let pg='';const tiles=P.steps.map(s=>{
+    const up=s.mes?today:(P.dpr&&P.dpr.asOf<today?P.dpr.asOf:today);
+    const a=actTot(s)||0,pt=s.planTotal||P.lot.qty,pct=Math.min(100,Math.round(a/pt*100)),ptd=yCum(s.plan,up),gap=yCum(act(s),up)-ptd;
+    const g=s.grp!==pg?`<div class="yfg">${esc(s.grp)}</div>`:'';pg=s.grp;
+    return `${g}<div class="yft"><div class="yfn">${esc(s.name)}</div>${tag(s)}<div class="yfv"><b>${num(a)}</b><span>/ ${num(pt)}</span></div><div class="yfb"><i style="width:${pct}%"></i></div><div class="yfs">Plan to ${up===today?'date':yDM(up)} ${num(ptd)} ·<b class="${gap<0?'lo':'ok'}">${gap>0?'+':''}${num(gap)}</b></div>${s.mes&&s.src!=='dpr'?`<div class="yfs muted">TSMT reported ${num(s.tsmtTotal)}</div>`:''}</div>`}).join('');
+  // week picker
+  const allD=[];P.steps.forEach(s=>[s.plan,s.tsmt,s.mes||{}].forEach(o=>Object.keys(o).forEach(d=>allD.push(d))));allD.sort();
+  const wks=[];if(allD.length){for(let m=yMon(allD[0]);m<=allD[allD.length-1];m=addDays(m,7))wks.push(m)}
+  let wk=S.ywk&&wks.includes(S.ywk)?S.ywk:(wks.includes(yMon(today))?yMon(today):wks[wks.length-1]);
+  const wi=wks.indexOf(wk);const shown=wks.slice(Math.max(0,Math.min(wi-4,wks.length-8)),Math.max(0,Math.min(wi-4,wks.length-8))+8);
+  const chips=shown.map(m=>`<button class="ywk ${m===wk?'on':''}" data-ywk="${m}">${yDM(m)}–${yDM(addDays(m,6))}</button>`).join('');
+  const days=[0,1,2,3,4,5,6].map(i=>addDays(wk,i)),we=days[6];
+  const notes=(P.dpr&&P.dpr.notes)||{};
+  const nrow=days.some(d=>notes[d])?`<tr class="ynote"><th colspan="2" class="ln">DPR note</th>${days.map(d=>`<td>${notes[d]?`<span title="${esc(notes[d].join(' · '))}">${esc(notes[d].join(' · '))}</span>`:''}</td>`).join('')}<td></td><td></td></tr>`:'';
+  const cell=(v,cls)=>`<td class="${cls||''}">${v==null||v===0?'<span class="na">·</span>':num(v)}</td>`;
+  const dprTo=P.dpr?P.dpr.asOf:today;
+  const body=P.steps.map(s=>{
+    // actual known up to: today for MES steps, the DPR date for DPR-only steps
+    const upto=s.mes?today:(dprTo<today?dprTo:today);
+    const lines=[['Plan',s.plan,'pl']];if(s.mes)lines.push([s.src==='scan'?'MES scans':'MES',s.mes,'me']);lines.push(['TSMT',s.tsmt,'ts']);
+    const A=act(s);let first=true;const hasGap=!!s.mes;
+    const tint=(o,d)=>{if(o!==A||hasGap||d>upto)return '';const p=s.plan[d]||0,a=A[d]||0;return !p&&!a?'':a<p?'lo':'ok'};
+    const rows=lines.map(([lbl,o,c])=>{const r=`<tr class="${c}${first?' ys1':''}${!hasGap&&c==='ts'?' gp':''}">${first?`<th rowspan="${lines.length+(hasGap?1:0)}" class="pc">${esc(s.name)}<br>${tag(s)}${s.via?`<small>${esc(s.via)}</small>`:''}</th>`:''}<th class="ln">${lbl}</th>${days.map(d=>cell(o[d],(d===today?'td ':'')+tint(o,d))).join('')}${cell(ySum(o,wk,we),'tot')}${cell(yCum(o,we),'tot')}</tr>`;first=false;return r}).join('');
+    if(!hasGap)return rows;
+    const gd=d=>{const p=s.plan[d]||0,a=A[d]||0;if((!p&&!a)||d>upto)return '<td><span class="na">·</span></td>';const g=a-p;return `<td class="${g<0?'lo':'ok'}">${(g>0?'+':'')+num(g)}</td>`};
+    const e2=we>upto?upto:we,gw=ySum(A,wk,e2)-ySum(s.plan,wk,e2),gc=yCum(A,upto)-yCum(s.plan,upto);
+    return rows+`<tr class="gp"><th class="ln">Gap</th>${days.map(gd).join('')}<td class="tot ${gw<0?'lo':'ok'}">${wk>upto?'':(gw>0?'+':'')+num(gw)}</td><td class="tot ${gc<0?'lo':'ok'}">${(gc>0?'+':'')+num(gc)}</td></tr>`}).join('');
+  const rw=P.rework||{};
+  const asOf=P.dpr?fd(P.dpr.asOf):'—';
+  return yHead(P.lot.name+' · Output vs DPR',num(P.lot.qty)+' pcs · MES counts each SN once per process, on its last pass · DPR as of '+asOf)+
+    `<div class="card"><h3>Process flow <span class="more">to date · gap = actual − plan to date</span></h3><div class="yflow">${tiles}</div></div>`+
+    `<div class="card yb"><h3>Daily · plan vs actual <span class="more">${esc(P.dpr?P.dpr.file:'no DPR file')}</span></h3><div class="ywks">${chips}</div><div class="ysc"><table class="yt yo"><thead><tr><th>Process</th><th></th>${days.map(d=>`<th class="n${d===today?' td':''}">${['Su','Mo','Tu','We','Th','Fr','Sa'][dow(d)]} ${yDM(d)}</th>`).join('')}<th class="n">Week</th><th class="n">To date</th></tr></thead><tbody>${nrow}${body}</tbody></table></div></div>`+
+    `<div class="card"><h3>How the numbers are counted</h3><ul class="ynotes">
+      <li><b>MES · per SN</b> (BLT, Testing, Re-testing): each serial number counts once, on the day of its <b>last</b> pass. BLT main board = passed CPT1 and 5GLTE; Testing = passed CFT1 and CFT2.</li>
+      <li><b>Rework lot</b>: units first tested before ${fd(P.assyStart)} or re-flashed at FDL (${num(rw.units)} units found; DPR plans 1,661). They are counted under Re-testing (rework), not Testing. Re-flashed so far: ${num(rw.fdlPassed)} · re-tested: ${num(rw.retested)}.</li>
+      <li><b>MES · scans</b> (Assembly = 組裝, Packing = 秤重作業): MES has no serial numbers for these steps, so scans are counted and may include repeats. Scans before ${fd(P.assyStart)} (${num(rw.preAssy)} assembly, ${num(rw.prePack)} packing) belong to the rework lot and are left out. Packing scans from ${rw.start?fd(rw.start):'the rework start'} also include rework re-packing.</li>
+      <li><b>DPR</b> rows (SMT, DIP, Routing, Shipment) come only from TSMT's DPR file.</li></ul></div>`;
 }
 function vYieldRepair(){
   const weeks=yWeeks();let prevLvl='';
@@ -1323,8 +1400,9 @@ function render(){
 }
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-lang],[data-tab],[data-plan],[data-qa],[data-act],[data-cal]');if(!b)return;
-  if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('tsmt_lang',lang)}catch(x){}}
+  const b=e.target.closest('[data-lang],[data-tab],[data-plan],[data-qa],[data-act],[data-cal],[data-ywk]');if(!b)return;
+  if(b.dataset.ywk)S.ywk=b.dataset.ywk;
+  else if(b.dataset.lang){lang=b.dataset.lang;try{localStorage.setItem('tsmt_lang',lang)}catch(x){}}
   else if(b.dataset.tab)S.openTab=b.dataset.tab;
   else if(b.dataset.plan)S.planId=b.dataset.plan;
   else if(b.dataset.qa)S.qaId=b.dataset.qa;
