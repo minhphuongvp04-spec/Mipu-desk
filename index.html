@@ -399,7 +399,11 @@ svg.i{stroke-width:1.75}
 @media (max-width:900px){.side{background:rgba(255,255,255,.92)}.topbar{margin-top:-14px}.bnav{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Test Yield: Excel-like tables */
-.ysrc{margin-left:auto;font-size:12.5px;color:var(--muted);background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:6px 12px}
+.ysrc{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:12.5px;color:var(--muted);background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:7px 14px}
+.ysrc>b{color:var(--ink);font-weight:600}
+.ysrc a{color:var(--ink2);text-decoration:none;border-left:1px solid var(--line);padding-left:14px}
+.ysrc a:hover{color:var(--brand-deep)}
+.ysrc a b{color:var(--brand-deep)}
 .ygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
 .card.yb{padding:18px 18px 12px}
 .ysc{overflow-x:auto;margin:0 -4px;padding:0 4px}
@@ -590,7 +594,7 @@ svg.i{stroke-width:1.75}
 </div>
 <script>
 (()=>{
-const META={"salt":"CixIOfU8Zkioe1mWVxT9NA==","iter":310000,"v":"20261130161106","repo":"minhphuongvp04-spec/Mipu-desk"};
+const META={"salt":"CixIOfU8Zkioe1mWVxT9NA==","iter":310000,"v":"20261201081443","repo":"minhphuongvp04-spec/Mipu-desk"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const tob64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
 const $=id=>document.getElementById(id);
@@ -702,7 +706,7 @@ window.TSMT_APP=()=>{
 const D=window.TSMT_DATA||{issues:[],shipments:[],outbound:[],qa:[],plans:[],docs:[],todos:[],projects:[],settings:{}};
 /* ---------------- i18n ---------------- */
 const L={
-en:{nav_yield:'Test Yield',nav_open:'Open items',nav_ship:'Internal shipments',nav_out:'Finished goods to customers',nav_prod:'Production',nav_cal:'Calendar',nav_docs:'Documents',nav_report:'Monthly summary',nav_me:'My tasks today',nav_update:'Update data',only_you:'Only you see this',
+en:{nav_yield:'Test Yield',y_mes_to:'MES data up to {d}',y_week:'This week',nav_open:'Open items',nav_ship:'Internal shipments',nav_out:'Finished goods to customers',nav_prod:'Production',nav_cal:'Calendar',nav_docs:'Documents',nav_report:'Monthly summary',nav_me:'My tasks today',nav_update:'Update data',only_you:'Only you see this',
 sub_all:'All',sub_overdue:'Overdue',sub_transit:'In transit',sub_material:'Materials to TSMT',sub_equipment:'Machines / fixtures',sub_sample:'Samples',sub_return:'Returns',sub_fromtsmt:'Ship from TSMT',fromtsmt_h:'Ship from TSMT → ARC / AVC',sub_fromavc:'Ship to TSMT',fromavc_h:'Ship to TSMT',fromavc_txt:'Materials, machines and replenishment going to TSMT. Each card shows where it ships from.',none_open:'Nothing open right now.',fromtsmt_txt:'Samples and returns sent back from TSMT, split by where they go.',to_avc:'To AVC Vietnam',to_arc:'To ARC Taiwan',k_fromtsmt:'From TSMT',sub_done:'Completed',sub_overview:'Overview & charts',sub_qa:'QA reports',sub_plan:'Production plan',sub_minutes:'Meeting minutes',sub_dpr:'DPR',sub_qareport:'QA reports',sub_po:'PO / Invoice',sub_other:'Other',
 role_owner:'Updates the data',role_viewer:'Viewer',updated:'Data updated {d}',
 gm:'Good morning',ga:'Good afternoon',ge:'Good evening',
@@ -739,7 +743,7 @@ a_etdPassed:'ETD {d} passed. Confirm the lot has left.',a_etdSoon:'ETD {d}. Conf
 a_obPassed:'Planned ship date {d} passed. Confirm status.',a_obSoon:'Customer shipment on {d}. Confirm readiness.',a_overdue:'Overdue since {d}',a_dueSoon:'Due {d}',a_qaY:'No QA report for {d}',a_dprShort:'Forecast {n} pcs short of {q} by {d}',a_meeting:'Weekly meeting {d}: {n} open items, {m} not updated since last meeting',
 up_title:'Update data',up_txt:'Send Claude the new information: a QA photo, the DPR Excel from Sabesh, the meeting minutes after each meeting, or a short note. Claude updates the data file and this site shows it the next time it is opened.',up_last:'Last update',up_counts:'Records in the site',
 wd0:'Sun',wd1:'Mon',wd2:'Tue',wd3:'Wed',wd4:'Thu',wd5:'Fri',wd6:'Sat'},
-vi:{nav_yield:'Test Yield',nav_open:'Hạng mục đang open',nav_ship:'Vận chuyển nội bộ',nav_out:'Thành phẩm giao khách',nav_prod:'Sản xuất',nav_cal:'Lịch',nav_docs:'Tài liệu',nav_report:'Tổng kết tháng',nav_me:'Việc của tôi hôm nay',nav_update:'Cập nhật dữ liệu',only_you:'Chỉ bạn thấy',
+vi:{nav_yield:'Test Yield',y_mes_to:'Dữ liệu MES đến {d}',y_week:'Tuần này',nav_open:'Hạng mục đang open',nav_ship:'Vận chuyển nội bộ',nav_out:'Thành phẩm giao khách',nav_prod:'Sản xuất',nav_cal:'Lịch',nav_docs:'Tài liệu',nav_report:'Tổng kết tháng',nav_me:'Việc của tôi hôm nay',nav_update:'Cập nhật dữ liệu',only_you:'Chỉ bạn thấy',
 sub_all:'Tất cả',sub_overdue:'Quá hạn',sub_transit:'Đang vận chuyển',sub_material:'Nguyên liệu → TSMT',sub_equipment:'Máy móc / fixture',sub_sample:'Mẫu',sub_return:'Hàng trả về',sub_fromtsmt:'TSMT gửi về',fromtsmt_h:'TSMT gửi về ARC / AVC',sub_fromavc:'Gửi sang TSMT',fromavc_h:'Gửi sang TSMT',fromavc_txt:'Nguyên liệu, máy móc và hàng bù gửi sang TSMT. Mỗi thẻ ghi rõ gửi từ đâu.',none_open:'Hiện không có gì đang mở.',fromtsmt_txt:'Mẫu và hàng trả từ TSMT gửi về, chia theo nơi nhận.',to_avc:'Gửi về AVC Việt Nam',to_arc:'Gửi về ARC Đài Loan',k_fromtsmt:'TSMT gửi về',sub_done:'Đã hoàn thành',sub_overview:'Tổng quan & biểu đồ',sub_qa:'Báo cáo QA',sub_plan:'Kế hoạch sản xuất',sub_minutes:'Biên bản họp',sub_dpr:'DPR',sub_qareport:'Báo cáo QA',sub_po:'PO / Invoice',sub_other:'Khác',
 role_owner:'Người cập nhật',role_viewer:'Người xem',updated:'Dữ liệu cập nhật {d}',
 gm:'Good morning',ga:'Good afternoon',ge:'Good evening',
@@ -776,7 +780,7 @@ a_etdPassed:'ETD {d} đã qua. Xác nhận lô đã đi chưa.',a_etdSoon:'ETD {
 a_obPassed:'Ngày ship dự kiến {d} đã qua. Xác nhận tình trạng.',a_obSoon:'Ship cho khách ngày {d}. Xác nhận đã sẵn sàng.',a_overdue:'Quá hạn từ {d}',a_dueSoon:'Hạn {d}',a_qaY:'Chưa có báo cáo QA ngày {d}',a_dprShort:'Dự báo thiếu {n} pcs so với {q} trước {d}',a_meeting:'Họp tuần {d}: {n} mục open, {m} mục chưa cập nhật từ lần họp trước',
 up_title:'Cập nhật dữ liệu',up_txt:'Gửi Claude thông tin mới: ảnh báo cáo QA, file DPR của Sabesh, biên bản sau mỗi buổi họp, hoặc một ghi chú ngắn. Claude cập nhật file dữ liệu và web sẽ hiển thị ở lần mở tiếp theo.',up_last:'Lần cập nhật gần nhất',up_counts:'Số mục trên web',
 wd0:'CN',wd1:'T2',wd2:'T3',wd3:'T4',wd4:'T5',wd5:'T6',wd6:'T7'},
-zh:{nav_yield:'測試良率',nav_open:'未結項目',nav_ship:'內部運輸',nav_out:'成品出貨給客戶',nav_prod:'生產',nav_cal:'行事曆',nav_docs:'文件',nav_report:'月度總結',nav_me:'我的今日待辦',nav_update:'更新資料',only_you:'僅您可見',
+zh:{nav_yield:'測試良率',y_mes_to:'MES 資料至 {d}',y_week:'本週',nav_open:'未結項目',nav_ship:'內部運輸',nav_out:'成品出貨給客戶',nav_prod:'生產',nav_cal:'行事曆',nav_docs:'文件',nav_report:'月度總結',nav_me:'我的今日待辦',nav_update:'更新資料',only_you:'僅您可見',
 sub_all:'全部',sub_overdue:'逾期',sub_transit:'運輸中',sub_material:'物料 → TSMT',sub_equipment:'機台 / 治具',sub_sample:'樣品',sub_return:'退貨',sub_fromtsmt:'TSMT 寄出',fromtsmt_h:'TSMT 寄回 ARC / AVC',sub_fromavc:'寄往 TSMT',fromavc_h:'寄往 TSMT',fromavc_txt:'寄往 TSMT 的物料、機台與補貨，每張卡片標示出貨地。',none_open:'目前沒有未結項目。',fromtsmt_txt:'TSMT 寄回的樣品與退貨，依收件地分組。',to_avc:'寄回 AVC 越南',to_arc:'寄回 ARC 台灣',k_fromtsmt:'TSMT 寄回',sub_done:'已完成',sub_overview:'總覽與圖表',sub_qa:'品質報告',sub_plan:'生產計劃',sub_minutes:'會議紀錄',sub_dpr:'DPR',sub_qareport:'品質報告',sub_po:'PO / 發票',sub_other:'其他',
 role_owner:'資料更新者',role_viewer:'檢視者',updated:'資料更新於 {d}',
 gm:'Good morning',ga:'Good afternoon',ge:'Good evening',
@@ -933,7 +937,7 @@ const GROUPS=()=>{
     {key:'out',icon:'i-box',label:t('nav_out'),count:D.outbound.filter(o=>o.stage<5).length,subs:[['all',t('sub_all'),D.outbound.filter(o=>o.stage<5).length,'#1B2420']].concat(PROJ.map(p=>[p.key,p.customer,D.outbound.filter(o=>o.stage<5&&projOf(o.project)===p).length,p.c]))},
     {key:'ship',icon:'i-truck',label:t('nav_ship'),count:sh.filter(s=>s.stage<7).length,subs:['all','transit','fromavc','fromtsmt','done'].map(f=>[f,t('sub_'+f),sh.filter(s=>shipFilter(f,s)).length,f==='done'?'#C9D1CB':f==='fromtsmt'?'#7A4FD6':f==='fromavc'?'#1F9D60':'#1B2420'])},
     {key:'prod',icon:'i-factory',label:t('nav_prod'),subs:[['overview',t('sub_overview'),null,'#34C47C'],['qa',t('sub_qa'),D.qa.length,'#34C47C'],['plan',t('sub_plan'),D.plans.length,'#34C47C']]},
-    {key:'yield',icon:'i-pulse',label:t('nav_yield'),count:yLatestBelow()||0,subs:[['output','Plan vs Actual',null,'#2F6FD6'],['overall','Yield · Overall',null,'#34C47C']].concat(YD?yWeeks().slice().reverse().map(w=>[w,w,null,'#9AA6B8']):[]).concat([['repair','Repair',null,'#E5484D']])},
+    {key:'yield',icon:'i-pulse',label:t('nav_yield'),count:yLatestBelow()||0,subs:[['output','Plan vs Actual',null,'#2F6FD6'],['overall','Yield · Overall',null,'#34C47C']].concat(YD?yWeeks().slice().reverse().map(w=>w===yThisWk()?[w,w+' · '+t('y_week'),null,'#0F8B96']:[w,w,null,'#9AA6B8']):[]).concat([['repair','Repair',null,'#E5484D']])},
     {key:'cal',icon:'i-cal',label:t('nav_cal')},
     {key:'docs',icon:'i-folder',label:t('nav_docs'),count:D.docs.length,subs:['all','minutes','dpr','qareport','po','other'].map(c=>[c,t('sub_'+c),c==='all'?D.docs.length:D.docs.filter(x=>x.cat===c).length,'#7C88A0'])},
     {key:'report',icon:'i-chart',label:t('nav_report')}
@@ -1320,7 +1324,19 @@ const YM={
   p2:{lbl:'2A PASS',f:c=>c[2]-c[3]},f2:{lbl:'2A Fail',f:c=>c[3]},tot:{lbl:'Total PASS',f:c=>c[1]+c[2]-c[3]}
 };
 const yPct=v=>v==null?'':(v*100).toFixed(v>=.9995||v===0?0:1)+'%';
-const yWeeks=()=>[...new Set(YD.days.map(d=>d.wk))];
+// ISO week, same as compute.mjs; the current week is listed even before MES has data for it (e.g. Monday morning)
+const yIsoW=d=>{const t=new Date(d+'T00:00:00Z'),k=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-k+3);const y=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-y)/864e5-3+((y.getUTCDay()+6)%7))/7)};
+const yThisWk=()=>'W'+yIsoW(TODAY);
+const yWeeks=()=>{const w=[...new Set(YD.days.map(d=>d.wk))],c=yThisWk(),l=YD.days[YD.days.length-1];if(!w.includes(c)&&(!l||l.d==='pre'||TODAY>l.d))w.push(c);return w};
+// every working day of a week (Mon–Sat, plus any day with data), like the weekly sheets in TSMT Tracker
+function yWeekDays(w){
+  const have=YD.days.filter(d=>d.wk===w),any=have.find(d=>d.d!=='pre');
+  const mon=any?yMon(any.d):w===yThisWk()?yMon(TODAY):null;if(!mon)return have;
+  const by={};have.forEach(d=>by[d.d]=d);
+  for(let i=0;i<6;i++){const d=addDays(mon,i);if(d>=YD.firstDay&&!by[d])by[d]={d,wk:w,s:{},rp:{}}}
+  return Object.values(by).sort((a,b)=>a.d==='pre'?-1:b.d==='pre'?1:a.d<b.d?-1:1);
+}
+const yWkRange=w=>{const ds=yWeekDays(w).filter(d=>d.d!=='pre');if(!ds.length)return '';const m=yMon(ds[0].d);return yDM(m)+'–'+yDM(addDays(m,5))};
 const yDM=d=>d.slice(8,10)+'/'+d.slice(5,7);
 const yDayLbl=d=>d==='pre'?'≤ '+yDM(addDays(YD.firstDay,-1)):['Su','Mo','Tu','We','Th','Fr','Sa'][dow(d)]+' '+yDM(d);
 // one Excel-like block: rows = stations, cols = [{lbl, days[]}], last col = Total (sum for counts, average of columns for rates)
@@ -1339,8 +1355,10 @@ function yBlock(key,cols){
 }
 function yLatestBelow(){if(!YD)return 0;const w=yWeeks().pop();const days=YD.days.filter(d=>d.wk===w);return YD.stations.filter(s=>{const v=YM.yield.f(yAgg(days,s.proc));return v!=null&&v<(YD.target||.98)}).length}
 function yHead(title,sub){
-  const up=YD.updated?new Date(YD.updated):null;
-  return `<div class="ph"><div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div><div class="ysrc">MES · Test Record${up?' · '+t('updated',{d:fd(up.toISOString().slice(0,10))})+' '+pad(up.getHours())+':'+pad(up.getMinutes()):''}</div></div>`;
+  const up=YD.updated?new Date(YD.updated):null,ml=YD.mesLast||'',w=yThisWk();
+  const mes=ml?t('y_mes_to',{d:fd(ml.slice(0,10))+' '+ml.slice(11,16)}):'MES';
+  const upd=up?t('updated',{d:fd(iso(up))})+' '+pad(up.getHours())+':'+pad(up.getMinutes()):'';
+  return `<div class="ph"><div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div><div class="ysrc"><b>${esc(mes)}</b>${upd?`<span>${esc(upd)}</span>`:''}<a href="#/yield/${w}">${esc(t('y_week'))}: <b>${w}</b> · ${yWkRange(w)}</a></div></div>`;
 }
 function vYield(a){
   if(!YD){loadYield();return `<div class="ph"><div><h2>Test Yield · Dragon</h2></div></div><div class="card">${YERR?empty('Cannot load yield data ('+YERR+')'):`<div class="muted">Loading…</div>`}</div>`}
@@ -1348,11 +1366,11 @@ function vYield(a){
   if(a==='repair')return vYieldRepair();
   if(a==='output')return vYieldOutput();
   if(/^W\d+$/.test(a)&&weeks.includes(a)){
-    const days=YD.days.filter(d=>d.wk===a);const cols=days.map(d=>({lbl:yDayLbl(d.d),days:[d]}));
+    const days=yWeekDays(a);const cols=days.map(d=>({lbl:yDayLbl(d.d),days:[d]}));
     const df=(YD.defects||{})[a]||{};
     const pareto=YD.stations.map(s=>{const m=df[s.proc]||{};const l=Object.entries(m).map(([k,v])=>({k,...v})).sort((x,y)=>y.f1-x.f1).filter(x=>x.f1).slice(0,5);const inp=yAgg(days,s.proc)[0];
       return l.length?`<div class="ypar"><b>${esc(s.proc)}</b>${l.map(x=>`<div class="yd"><span class="code">${esc(x.k)}</span><span class="desc">${esc(x.desc)}</span><span class="cnt">${x.f1}</span><span class="pct">${inp?yPct(x.f1/inp):''}</span></div>`).join('')}</div>`:''}).join('');
-    return yHead(a+' · Dragon test yield','Daily view · Target '+yPct(YD.target||.98)+' · Total = average of days')+
+    return yHead(a+' · Dragon test yield',yWkRange(a)+' · Daily view · Target '+yPct(YD.target||.98)+' · Total = average of days')+
       `<div class="ygrid">${['yield','fpy','r2','alpha'].map(k=>yBlock(k,cols)).join('')}</div>`+
       `<div class="card"><h3>Top 1A fail codes · ${esc(a)} <span class="more">count · % of input</span></h3><div class="ypars">${pareto||`<div class="muted">${t('nothing')}</div>`}</div></div>`+
       `<details class="yraw" open><summary>Counts</summary><div class="ygrid">${['input','p1','f1','p2','f2','tot'].map(k=>yBlock(k,cols)).join('')}</div></details>`;
